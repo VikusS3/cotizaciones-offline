@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cotizaciones Offline</title>
+    <script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+  </head>
+  <body>
+    <h1>Sistema de Cotizaciones (Offline)</h1>
+
+    <form id="quoteForm">
+      <input id="customer" placeholder="Cliente" required />
+      <input id="total" placeholder="Total" type="number" required />
+      <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Lista de Cotizaciones</h2>
+    <ul id="list"></ul>
+
+    <script src="uuid.js"></script>
+    <script src="db.js"></script>
+    <script src="sync.js"></script>
+    <script src="app.js"></script>
+  </body>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</html>
